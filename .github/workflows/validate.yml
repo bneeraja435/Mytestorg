@@ -1,14 +1,15 @@
 name: learn-github-actions
 on: [push]
-env:
- CLIENT_ID: ${{ vars.CLIENT_ID }}
- INSTANCE_URL: ${{ vars.INSTANCE_URL }}
- SERVER_KEY: ${{ vars.SERVER_KEY }}
- USERNAME: ${{ vars.USERNAME }}
 jobs:
  validate-on-dev:
    runs-on: ubuntu-latest
-   steps:
+   environment: production
+   env:
+    CLIENT_ID: ${{ vars.CLIENT_ID }}
+    INSTANCE_URL: ${{ vars.INSTANCE_URL }}
+    SERVER_KEY: ${{ vars.SERVER_KEY }}
+    USERNAME: ${{ vars.USERNAME }}
+  steps:
      - uses: sfdx-actions/setup-sfdx@v1
      - uses: actions/checkout@v1
      - run: sfdx auth:jwt:grant -i $CLIENT_ID -f $SERVER_KEY -r $INSTANCE_URL -u $USERNAME -a vdevpath
